@@ -289,7 +289,7 @@ impl TabsContainer {
                     let size = l as u32;
                     let width = LOWORD(size) as i32;
                     let height = HIWORD(size) as i32;
-                    let (w, h) = crate::win32::high_dpi::physical_to_logical(width, height);
+                    let (w, h) = crate::win32::high_dpi::kernel_to_logical(width, height);
 
                     let mut data = ResizeDirectChildrenParams {
                         parent: hwnd,

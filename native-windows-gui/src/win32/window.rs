@@ -382,8 +382,8 @@ pub(crate) unsafe fn build_hwnd_control<'a>(
 
     let pos = pos.unwrap_or((0, 0));
     let size = size.unwrap_or((500, 500));
-    let (px, py) = high_dpi::logical_to_physical(pos.0, pos.1);
-    let (mut sx, mut sy) = high_dpi::logical_to_physical(size.0, size.1);
+    let (px, py) = high_dpi::logical_to_kernel(pos.0, pos.1);
+    let (mut sx, mut sy) = high_dpi::logical_to_kernel(size.0, size.1);
     let parent_handle = parent.unwrap_or(ptr::null_mut());
     let menu = ptr::null_mut();
     let lp_params = ptr::null_mut();

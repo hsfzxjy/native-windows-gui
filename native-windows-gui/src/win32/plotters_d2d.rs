@@ -387,7 +387,7 @@ impl<'a> DrawingBackend for &'a PlottersBackend {
 
     fn get_size(&self) -> (u32, u32) {
         let (width, height) = self.target().size;
-        let (width, height) = unsafe { high_dpi::physical_to_logical(width as i32, height as i32) };
+        let (width, height) = unsafe { high_dpi::kernel_to_logical(width as i32, height as i32) };
         (width as u32, height as u32)
     }
 

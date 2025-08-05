@@ -604,7 +604,7 @@ impl GridLayoutBuilder {
                 let size = l as u32;
                 let width = LOWORD(size) as i32;
                 let height = HIWORD(size) as i32;
-                let (w, h) = unsafe { crate::win32::high_dpi::physical_to_logical(width, height) };
+                let (w, h) = unsafe { crate::win32::high_dpi::kernel_to_logical(width, height) };
                 GridLayout::update_layout(&event_layout, w as u32, h as u32);
             }
             None

@@ -313,7 +313,7 @@ pub unsafe fn get_window_position(handle: HWND) -> (i32, i32) {
         (r.left as i32, r.top as i32)
     };
 
-    high_dpi::physical_to_logical(x, y)
+    high_dpi::kernel_to_logical(x, y)
 }
 
 pub unsafe fn set_window_size(handle: HWND, w: u32, h: u32, fix: bool) {
@@ -355,7 +355,7 @@ unsafe fn get_window_size_impl(handle: HWND, return_physical: bool) -> (u32, u32
     let (w, h) = if return_physical {
         (r.right, r.bottom)
     } else {
-        high_dpi::physical_to_logical(r.right, r.bottom)
+        high_dpi::kernel_to_logical(r.right, r.bottom)
     };
 
     (w as u32, h as u32)

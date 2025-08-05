@@ -1,6 +1,6 @@
 [package]
 name = "native-windows-gui"
-version = "1.0.12"
+version = "1.0.13"
 authors = ["gdube <gdube.475@gmail.com>"]
 edition = "2018"
 
